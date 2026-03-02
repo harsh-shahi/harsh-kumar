@@ -5,10 +5,15 @@ spring:
   application:
     name: event-service
 
+  cloud:
+    config:
+      import-check:
+        enabled: false
+
   datasource:
     url: jdbc:mysql://localhost:3306/volunteer_db
     username: root
-    password: root
+    password: Qwertyuiop@09
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

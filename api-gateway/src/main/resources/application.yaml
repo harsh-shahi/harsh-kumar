@@ -6,6 +6,10 @@ spring:
     name: api-gateway
 
   cloud:
+    config:
+      import-check:
+        enabled: false
+
     gateway:
       routes:
         - id: user-service
