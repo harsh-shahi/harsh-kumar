@@ -1,0 +1,6 @@
+# Minimal config for api-gateway via config server
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway

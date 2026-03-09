@@ -5,6 +5,9 @@ spring:
   application:
     name: api-gateway
 
+
+
+
   cloud:
     config:
       import-check:
@@ -15,33 +18,22 @@ spring:
         - id: user-service
           uri: lb://USER-SERVICE
           predicates:
-            - Path=/users/**
-          filters:
-            - RewritePath=/users/(?<segment>.*), /${segment}
+            - Path=/api/v1/auth/**
+            - Path=/api/v1/me/**
+            - Path=/api/v1/organizers/**
         - id: event-service
           uri: lb://EVENT-SERVICE
           predicates:
-            - Path=/events/**,/notifications/**
-          filters:
-            - RewritePath=/(?<segment>.*), /${segment}
+            - Path=/api/v1/events/**
+            - Path=/api/v1/notifications/**
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
-    register-with-eureka: true
-    fetch-registry: true
-  instance:
-    prefer-ip-address: true
-    instance-id: ${spring.application.name}:${server.port}
-    lease-renewal-interval-in-seconds: 30
-    lease-expiration-duration-in-seconds: 90
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info,gateway
-  endpoint:
-    health:
-      show-details: always

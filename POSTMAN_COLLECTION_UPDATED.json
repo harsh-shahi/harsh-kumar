@@ -1,0 +1,615 @@
+{
+  "info": {
+    "name": "Volunteer Management Platform - Complete API",
+    "description": "API collection for testing all 5 core modules (Auth, Profiles, Events, Participation, Notifications)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "volunteer-api-complete",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register User (Volunteer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password@123\",\n  \"role\": \"VOLUNTEER\",\n  \"volunteerProfile\": {\n    \"bio\": \"I love volunteering\",\n    \"skills\": [\"Teaching\", \"Coding\"],\n    \"interests\": [\"Education\", \"Tech\"]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Register User (Organizer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"8765432109\",\n  \"password\": \"Password@123\",\n  \"role\": \"ORGANIZER\",\n  \"organizerProfile\": {\n    \"bio\": \"Non-profit organizer\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/refresh",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "auth", "refresh"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"<paste_refresh_token_here>\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "auth", "logout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"<paste_refresh_token_here>\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. User Profile",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "me"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe Updated\",\n  \"phone\": \"9876543211\",\n  \"bio\": \"Updated bio\",\n  \"skills\": [\"Teaching\", \"Coding\", \"Leadership\"],\n  \"interests\": [\"Education\", \"Tech\", \"Social Work\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Organizer Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/v1/organizers/me/summary",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "v1", "organizers", "me", "summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Community Cleanup Drive\",\n  \"description\": \"Help us clean the local park and make it beautiful\",\n  \"location\": \"Central Park, Downtown\",\n  \"city\": \"New York\",\n  \"latitude\": 40.7829,\n  \"longitude\": -73.9654,\n  \"eventDate\": \"2026-03-15T09:00:00\",\n  \"eventEndDate\": \"2026-03-15T14:00:00\",\n  \"maxParticipants\": 50,\n  \"imageUrl\": \"https://example.com/event.jpg\",\n  \"tags\": [\"cleanup\", \"environment\", \"community\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events?city=New York&availableOnly=true&page=0&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "New York",
+                  "disabled": false
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "availableOnly",
+                  "value": "true",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events/<event_id>",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events", "<event_id>"]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events/<event_id>",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events", "<event_id>"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Community Cleanup Drive - Updated\",\n  \"description\": \"Help us clean the local park - Bring your own tools\",\n  \"requiredVolunteers\": 60\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events/<event_id>/cancel",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events", "<event_id>", "cancel"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancellationReason\": \"Bad weather forecast\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Event Volunteers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events/<event_id>/volunteers?page=0&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events", "<event_id>", "volunteers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Participation",
+      "item": [
+        {
+          "name": "Signup for Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_volunteer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/events/<event_id>/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "events", "<event_id>", "signup"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rolePreference\": \"Team Lead\",\n  \"notes\": \"I have experience in cleanup events\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get My Participation History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_volunteer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/volunteers/me/participations?status=REGISTERED&page=0&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "volunteers", "me", "participations"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "REGISTERED",
+                  "disabled": false
+                },
+                {
+                  "key": "from",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Participation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_volunteer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/participations/<participation_id>/cancel",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "participations", "<participation_id>", "cancel"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Personal emergency\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Participation (Mark Attended)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_organizer_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/participations/<participation_id>",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "participations", "<participation_id>"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ATTENDED\",\n  \"rolePlayed\": \"Team Lead\",\n  \"hoursContributed\": 5\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Notifications",
+      "item": [
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/notifications?read=false&page=0&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "notifications"],
+              "query": [
+                {
+                  "key": "read",
+                  "value": "false",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/notifications/<notification_id>",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "notifications", "<notification_id>"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "Mark All Notifications as Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/notifications/mark-all-read",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "notifications", "mark-all-read"]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Notification Count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <paste_access_token_here>"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/notifications/unread-count",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "v1", "notifications", "unread-count"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
