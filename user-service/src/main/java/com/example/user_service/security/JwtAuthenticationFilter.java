@@ -25,11 +25,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider tokenProvider;
 
-    // 🔑 Skip JWT filter for auth endpoints
+    /**
+     * Skip JWT filter for authentication endpoints
+     */
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getServletPath();
-        return path.startsWith("/api/v1/auth");
+
+        String path = request.getRequestURI();
+
+        return path.contains("/api/v1/auth");
     }
 
     @Override
@@ -40,6 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         try {
+
             String jwt = getJwtFromRequest(request);
 
             if (jwt != null && tokenProvider.validateToken(jwt)) {
@@ -48,29 +53,46 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String role = tokenProvider.getRoleFromToken(jwt);
 
                 Collection<SimpleGrantedAuthority> authorities = new ArrayList<>();
-                authorities.add(new SimpleGrantedAuthority(role));
+
+                authorities.add(
+                        new SimpleGrantedAuthority("ROLE_" + role)
+                );
 
                 UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(userId, null, authorities);
+                        new UsernamePasswordAuthenticationToken(
+                                userId,
+                                null,
+                                authorities
+                        );
 
-                SecurityContextHolder.getContext().setAuthentication(authentication);
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
             }
 
         } catch (JwtException ex) {
+
             log.error("Invalid JWT token: {}", ex.getMessage());
+
         } catch (Exception ex) {
+
             log.error("Could not set user authentication: {}", ex.getMessage());
+
         }
 
         filterChain.doFilter(request, response);
     }
 
+    /**
+     * Extract JWT token from Authorization header
+     */
     private String getJwtFromRequest(HttpServletRequest request) {
 
         String bearerToken = request.getHeader("Authorization");
 
         if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
+
             return bearerToken.substring(7);
+
         }
 
         return null;
