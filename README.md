@@ -31,6 +31,28 @@ A comprehensive **Spring Boot Microservices** application for managing volunteer
 
 ---
 
+## Current Local API Guide
+
+For the latest local endpoints, startup order, gateway routes, and test credentials, see:
+
+[ENDPOINTS_AND_CREDENTIALS.md](ENDPOINTS_AND_CREDENTIALS.md)
+
+Quick service map:
+
+| Service | Port | URL |
+|---|---:|---|
+| Eureka Server | 8761 | `http://localhost:8761` |
+| Config Server | 8888 | `http://localhost:8888` |
+| API Gateway | 8080 | `http://localhost:8080` |
+| User Service | 8081 | `http://localhost:8081` |
+| Event Service | 8082 | `http://localhost:8082` |
+
+There are no default application users. Register a volunteer or organizer first with `POST /api/v1/auth/register`, then login with `POST /api/v1/auth/login` and use `Authorization: Bearer <accessToken>` for protected endpoints.
+
+Secrets are loaded through environment variables. Copy `.env.example` for reference, but never commit a real `.env` file. In PowerShell, set `DB_USERNAME`, `DB_PASSWORD`, `DB_URL`, and `JWT_SECRET` before starting the services.
+
+---
+
 ## 🎯 Overview
 
 A microservices-based platform that enables:
@@ -133,7 +155,7 @@ cd D:\Web-Platform-for-Volunteer-Management-and-Outreach_Feb_Batch-8_2026
 ### 2️⃣ Create MySQL Database
 ```sql
 mysql -h localhost -u root -p
-# Enter password: Qwertyuiop@09
+# Enter password: <your_mysql_password>
 
 CREATE DATABASE volunteer_db;
 EXIT;
@@ -201,7 +223,7 @@ mvn spring-boot:run
 - **Host**: `localhost`
 - **Port**: `3306`
 - **Username**: `root`
-- **Password**: `Qwertyuiop@09`
+- **Password**: `<your_mysql_password>`
 
 ### Tables Created Automatically (Hibernate DDL)
 - ✅ `users` - User accounts with roles and profiles
@@ -628,7 +650,7 @@ Create environment in Postman with:
 ```bash
 # Check if MySQL is running
 mysql -h localhost -u root -p
-# Enter password: Qwertyuiop@09
+# Enter password: <your_mysql_password>
 
 # If connection fails, start MySQL service on Windows:
 net start MySQL80
@@ -657,7 +679,7 @@ taskkill /PID <PID> /F
 ```
 
 ### ❌ "Access denied for user 'root'"
-**Solution:** Password is wrong. Verify MySQL password is `Qwertyuiop@09`
+**Solution:** Password is wrong. Verify your local MySQL password or DB_PASSWORD environment variable
 
 ### ❌ JWT Token Validation Error
 **Solution:**
@@ -834,7 +856,7 @@ cd D:\Web-Platform-for-Volunteer-Management-and-Outreach_Feb_Batch-8_2026
 ### 2️⃣ Create MySQL Database
 ```sql
 mysql -h localhost -u root -p
-# Enter password: Qwertyuiop@09
+# Enter password: <your_mysql_password>
 
 CREATE DATABASE volunteer_db;
 EXIT;
@@ -907,7 +929,7 @@ mvn spring-boot:run
 - **Host**: `localhost`
 - **Port**: `3306`
 - **Username**: `root`
-- **Password**: `Qwertyuiop@09`
+- **Password**: `<your_mysql_password>`
 
 ### Tables Created Automatically
 When services start, Hibernate automatically creates:
@@ -1125,7 +1147,7 @@ Create a new **Collection** called "Volunteer Platform"
 ```bash
 # Check if MySQL is running
 mysql -h localhost -u root -p
-# Enter password: Qwertyuiop@09
+# Enter password: <your_mysql_password>
 
 # If connection fails, start MySQL service on Windows:
 net start MySQL80
@@ -1154,7 +1176,7 @@ taskkill /PID <PID> /F
 ```
 
 ### ❌ "Access denied for user 'root'"
-**Solution:** Password is wrong. Verify MySQL password is `Qwertyuiop@09`
+**Solution:** Password is wrong. Verify your local MySQL password or DB_PASSWORD environment variable
 
 ---
 

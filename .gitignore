@@ -34,6 +34,8 @@ gradle-wrapper.jar
 
 # Environment
 .env
+.env.*
+!.env.example
 .env.local
 .env.*.local
 

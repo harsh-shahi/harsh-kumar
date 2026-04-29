@@ -218,7 +218,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/volunteer_db
     username: root
-    password: Qwertyuiop@09
+    password: <your_mysql_password>
   jpa:
     hibernate:
       ddl-auto: update

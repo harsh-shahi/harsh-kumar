@@ -4,9 +4,12 @@ import java.sql.SQLException;
 
 public class MySQLConnectionTest {
     public static void main(String[] args) {
-        String url = "jdbc:mysql://localhost:3306/volunteer_db";
-        String username = "root";
-        String password = "Qwertyuiop@09";
+        String url = System.getenv().getOrDefault(
+                "DB_URL",
+                "jdbc:mysql://localhost:3306/volunteer_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+        );
+        String username = System.getenv().getOrDefault("DB_USERNAME", "root");
+        String password = System.getenv().getOrDefault("DB_PASSWORD", "");
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -15,7 +18,7 @@ public class MySQLConnectionTest {
             if (connection != null) {
                 System.out.println("✅ SUCCESS: MySQL Connection Successful!");
                 System.out.println("Database: volunteer_db");
-                System.out.println("Username: root");
+                System.out.println("Username: " + username);
                 connection.close();
             }
         } catch (ClassNotFoundException e) {

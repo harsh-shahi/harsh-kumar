@@ -22,7 +22,7 @@ mvn spring-boot:run
 ## Database Configuration
 - **Database**: `volunteer_db` (MySQL)
 - **Username**: root
-- **Password**: Qwertyuiop@09
+- **Password**: <your_mysql_password>
 - **Host**: localhost:3306
 
 ## Tables
